@@ -1,0 +1,8 @@
+# UNTESTED sample. Caddy obtains HTTPS certificates automatically and proxies WebSockets.
+# Set WEB_DOMAIN and API_DOMAIN (DNS must point at this server) and run: caddy run --config Caddyfile
+{$WEB_DOMAIN} {
+	reverse_proxy localhost:3000
+}
+{$API_DOMAIN} {
+	reverse_proxy localhost:4000
+}
